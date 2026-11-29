@@ -33,23 +33,23 @@ class DatabaseSeeder extends Seeder
 
         // Destinasi contoh
         $destinations = [
-            ['Wisata Alam', 'Coban Rondo', 'Jl. Coban Rondo No. 30, Pujon, Kab. Malang',
+            ['Wisata Alam', 'Coban Rondo', 'Jl. Coban Rondo, Pujon, Kab. Malang',
                 'Air terjun di lereng pegunungan dengan udara sejuk dan hutan pinus di sekitarnya.'],
-            ['Wisata Alam', 'Pantai Balekambang', 'Jl. Bale kambang, Bantur, Kab. Malang',
+            ['Wisata Alam', 'Pantai Balekambang', 'Bantur, Kab. Malang',
                 'Pantai berpasir dengan pura di pulau kecil yang terhubung jembatan.'],
-            ['Taman Hiburan', 'Jatim Park 1', 'Jl. Dewi Sartika Atas No. 2, Kota Batu',
+            ['Taman Hiburan', 'Jatim Park 1', 'Jl. Dewi Sartika, Kota Batu',
                 'Taman rekreasi edukasi keluarga dengan wahana sains dan permainan.'],
-            ['Taman Hiburan', 'Museum Angkut', 'Jl. Terusan Sultan Agung No. 2, Kota Batu',
-                'Museum transportasi dengan koleksi kendaraan dan zona bertema berbagai negara.'],
-            ['Budaya', 'Kampung Warna-Warni Jodipan', 'Jl. Ir. H. Juanda Gang 1 (RT 07/RT 09, RW 02), Kota Malang',
+            ['Taman Hiburan', 'Museum Angkut', 'Jl. Sultan Agung, Kota Batu',
+                'Museum transportasi dengan koleksi kendaraan dan zona tematik.'],
+            ['Budaya', 'Kampung Warna-Warni Jodipan', 'Jl. Ir. H. Juanda, Kota Malang',
                 'Perkampungan di tepi sungai yang dicat warna-warni dan jadi spot foto populer.'],
-            ['Kuliner', 'Bakso President', 'Jl. Batanghari No. 3-5, Kota Malang',
+            ['Kuliner', 'Bakso President', 'Jl. Batanghari, Kota Malang',
                 'Kuliner bakso legendaris khas Malang dengan beragam isian.'],
-            ['Kuliner', 'Toko Oen', 'Jl. Jenderal Basuki Rahmat No. 5, Kota Malang',
+            ['Kuliner', 'Toko Oen', 'Jl. Jenderal Basuki Rahmat, Kota Malang',
                 'Kafe dan toko es krim bergaya kolonial yang sudah ada sejak lama.'],
-            ['Kafe', 'Lafayette Coffee & Eatery', 'Jl. Semeru No. 2, Klojen, Kota Malang',
+            ['Kafe', 'Lafayette Coffee & Eatery', 'Jl. Semeru, Kota Malang',
                 'Kafe kolonial 1940-an di Kayutangan dengan rooftop luas.'],
-            ['Kafe', 'OURA - Coffee & Dining', 'Jl. Pahlawan Trip No. A11, Klojen, Kota Malang',
+            ['Kafe', 'OURA - Coffee & Dining', 'Jl. Pahlawan Trip, Kota Malang',
                 'Kafe modern konsep Asian dengan live acoustic dan tiramisu.'],
         ];
 
