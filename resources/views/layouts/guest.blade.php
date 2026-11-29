@@ -31,6 +31,8 @@
         .card-jm .cover { height: 180px; background: linear-gradient(135deg, var(--jm-secondary), var(--jm-primary)); object-fit: cover; width: 100%; }
         .badge-jm { background: var(--jm-secondary); color: #1B4332; }
         footer { background: #1B4332; color: #d8f3dc; }
+        .card-jm .desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .card-jm .loc { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
     </style>
     @stack('styles')
 </head>

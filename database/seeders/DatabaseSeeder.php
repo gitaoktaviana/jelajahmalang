@@ -48,9 +48,9 @@ class DatabaseSeeder extends Seeder
             ['Kuliner', 'Toko Oen', 'Jl. Jenderal Basuki Rahmat No. 5, Kota Malang',
                 'Kafe dan toko es krim bergaya kolonial yang sudah ada sejak lama.'],
             ['Kafe', 'Lafayette Coffee & Eatery', 'Jl. Semeru No. 2, Klojen, Kota Malang',
-                'Kafe ikonik bergaya kolonial Belanda 1940-an di kawasan Kayutangan, dengan rooftop luas dan menu dari kopi spesialti hingga Nasi Rawon.'],
+                'Kafe kolonial 1940-an di Kayutangan dengan rooftop luas.'],
             ['Kafe', 'OURA - Coffee & Dining', 'Jl. Pahlawan Trip No. A11, Klojen, Kota Malang',
-                'Kafe modern konsep Asian dengan interior hangat dan live acoustic, terkenal dengan 18 Hours Smoked Brisket dan tiramisu.'],
+                'Kafe modern konsep Asian dengan live acoustic dan tiramisu.'],
         ];
 
         foreach ($destinations as [$cat, $name, $location, $desc]) {

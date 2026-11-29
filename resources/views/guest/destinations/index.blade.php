@@ -35,8 +35,8 @@
                         <div class="card-body">
                             <span class="badge badge-jm mb-2">{{ $d->category->name }}</span>
                             <h5>{{ $d->name }}</h5>
-                            <p class="text-muted small mb-2">📍 {{ $d->location }}</p>
-                            <p class="card-text">{{ Str::limit($d->description, 90) }}</p>
+                            <p class="text-muted small mb-2 loc">📍 {{ $d->location }}</p>
+                            <p class="card-text desc">{{ $d->description }}</p>
                         </div>
                     </div>
                 </a>
