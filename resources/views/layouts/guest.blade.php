@@ -25,7 +25,7 @@
         .btn-accent:hover { background: #d96f00; color: #fff; }
         .btn-outline-jm { border: 2px solid #fff; color: #fff; }
         .btn-outline-jm:hover { background: #fff; color: var(--jm-primary); }
-        .hero { background: linear-gradient(135deg, var(--jm-primary), #1B4332); color: #fff; padding: 6rem 0; }
+        .hero { background: linear-gradient(135deg, rgba(45,106,79,.85), rgba(27,67,50,.85)), url('{{ asset('images/hero.jpg') }}') center/cover no-repeat; color: #fff; padding: 6rem 0;}
         .text-jm { color: var(--jm-primary); }
         .card-jm { border: 0; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.07); overflow: hidden; height: 100%; }
         .card-jm .cover { height: 180px; background: linear-gradient(135deg, var(--jm-secondary), var(--jm-primary)); object-fit: cover; width: 100%; }
