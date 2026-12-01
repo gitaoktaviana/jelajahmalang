@@ -17,12 +17,13 @@ class ContactController extends Controller
     {
         $data = $request->validate([
             'name'    => ['required', 'string', 'max:100'],
-            'email'   => ['required', 'email:rfc', 'max:100'],
+            'email'   => ['required', 'email:rfc', 'regex:/^[^@\s]+@[^@\s]+\.[^@\s]+$/', 'max:100'],
             'subject' => ['required', 'string', 'max:150'],
             'message' => ['required', 'string', 'min:10', 'max:2000'],
         ], [
             'required'    => ':attribute wajib diisi.',
-            'email'       => 'Format email tidak valid.',
+            'email.email' => 'Format email tidak valid.',
+            'email.regex' => 'Format email harus xxx@xxx.xxx.',
             'min'         => ':attribute minimal :min karakter.',
             'max'         => ':attribute terlalu panjang (maks :max karakter).',
         ], [
