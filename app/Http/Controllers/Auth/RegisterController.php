@@ -45,7 +45,6 @@ class RegisterController extends Controller
             'captcha' => 'Captcha', 'photo' => 'Foto',
         ]);
 
-        // Simpan foto langsung ke public/uploads/users (tanpa storage:link)
         $file = $request->file('photo');
         $filename = time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
         $file->move(public_path('uploads/users'), $filename);

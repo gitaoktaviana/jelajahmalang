@@ -12,17 +12,15 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Akun admin (GANTI password sebelum online)
         User::create([
             'name' => 'Admin JelajahMalang',
             'npm' => '0000000000',
             'email' => 'admin@jelajahmalang.test',
             'password' => 'admin12345',
-            'role' => 'admin',
+            'role' => 'admin',  
             'is_active' => true,
         ]);
 
-        // Kategori
         $categories = [];
         foreach (['Wisata Alam', 'Kuliner', 'Budaya', 'Taman Hiburan', 'Kafe'] as $name) {
             $categories[$name] = Category::create([
@@ -31,7 +29,6 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // Destinasi contoh
         $destinations = [
             ['Wisata Alam', 'Coban Rondo', 'Jl. Coban Rondo, Pujon, Kab. Malang',
                 'Air terjun di lereng pegunungan dengan udara sejuk dan hutan pinus di sekitarnya.'],
