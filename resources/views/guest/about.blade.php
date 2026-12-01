@@ -19,20 +19,34 @@
         <div class="col-md-6">
             <div class="card card-jm"><div class="card-body">
                 <h5 class="text-jm">Misi</h5>
-                <ul class="mb-0">
+                <ol class="mb-0">
                     <li>Menyajikan informasi destinasi alam, kuliner, dan budaya.</li>
                     <li>Memberi ruang bagi pengunjung untuk berbagi foto dan ulasan.</li>
                     <li>Membantu wisatawan merencanakan perjalanan.</li>
-                </ul>
+                </ol>
             </div></div>
         </div>
     </div>
 
     <h4 class="text-jm mt-5 mb-3">Pengembang</h4>
     <div class="card card-jm"><div class="card-body">
-        <p class="mb-1"><strong>Nama:</strong> (isi nama kamu)</p>
-        <p class="mb-1"><strong>NPM:</strong> (isi NPM kamu)</p>
-        <p class="mb-0"><strong>Mata kuliah:</strong> Pemrograman Web II</p>
+        <table class="table table-borderless mb-0 w-auto">
+            <tr>
+                <td class="fw-bold pe-2">Nama</td>
+                <td class="pe-2">:</td>
+                <td>Gita Oktaviana</td>
+            </tr>
+            <tr>
+                <td class="fw-bold pe-2">NPM</td>
+                <td class="pe-2">:</td>
+                <td>2413020079</td>
+            </tr>
+            <tr>
+                <td class="fw-bold pe-2">Mata kuliah</td>
+                <td class="pe-2">:</td>
+                <td>Pemrograman Web II</td>
+            </tr>
+        </table>
     </div></div>
 </div>
 @endsection
