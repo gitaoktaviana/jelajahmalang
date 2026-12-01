@@ -33,6 +33,9 @@
         footer { background: #1B4332; color: #d8f3dc; }
         .card-jm .desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .card-jm .loc { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+        .btn-back { color: var(--jm-primary); border: 2px solid var(--jm-primary); border-radius: 50px; padding: .35rem 1rem; font-weight: 500; text-decoration: none; display: inline-block; }
+        .btn-back:hover { background: var(--jm-primary); color: #fff; }
+        a { color: var(--jm-primary); }
     </style>
     @stack('styles')
 </head>
