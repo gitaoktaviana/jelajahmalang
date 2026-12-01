@@ -2,24 +2,62 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
+use App\Models\Destination;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        User::create([
+            'name' => 'Admin JelajahMalang',
+            'npm' => '0000000000',
+            'email' => 'admin@jelajahmalang.test',
+            'password' => 'admin12345',
+            'role' => 'admin',  
+            'is_active' => true,
         ]);
+
+        $categories = [];
+        foreach (['Wisata Alam', 'Kuliner', 'Budaya', 'Taman Hiburan', 'Kafe'] as $name) {
+            $categories[$name] = Category::create([
+                'name' => $name,
+                'slug' => Str::slug($name),
+            ]);
+        }
+
+        $destinations = [
+            ['Wisata Alam', 'Coban Rondo', 'Jl. Coban Rondo, Pujon, Kab. Malang',
+                'Air terjun di lereng pegunungan dengan udara sejuk dan hutan pinus di sekitarnya.'],
+            ['Wisata Alam', 'Pantai Balekambang', 'Bantur, Kab. Malang',
+                'Pantai berpasir dengan pura di pulau kecil yang terhubung jembatan.'],
+            ['Taman Hiburan', 'Jatim Park 1', 'Jl. Dewi Sartika, Kota Batu',
+                'Taman rekreasi edukasi keluarga dengan wahana sains dan permainan.'],
+            ['Taman Hiburan', 'Museum Angkut', 'Jl. Sultan Agung, Kota Batu',
+                'Museum transportasi dengan koleksi kendaraan dan zona tematik.'],
+            ['Budaya', 'Kampung Warna-Warni Jodipan', 'Jl. Ir. H. Juanda, Kota Malang',
+                'Perkampungan di tepi sungai yang dicat warna-warni dan jadi spot foto populer.'],
+            ['Kuliner', 'Bakso President', 'Jl. Batanghari, Kota Malang',
+                'Kuliner bakso legendaris khas Malang dengan beragam isian.'],
+            ['Kuliner', 'Toko Oen', 'Jl. Jenderal Basuki Rahmat, Kota Malang',
+                'Kafe dan toko es krim bergaya kolonial yang sudah ada sejak lama.'],
+            ['Kafe', 'Lafayette Coffee & Eatery', 'Jl. Semeru, Kota Malang',
+                'Kafe kolonial 1940-an di Kayutangan dengan rooftop luas.'],
+            ['Kafe', 'OURA - Coffee & Dining', 'Jl. Pahlawan Trip, Kota Malang',
+                'Kafe modern konsep Asian dengan live acoustic dan tiramisu.'],
+        ];
+
+        foreach ($destinations as [$cat, $name, $location, $desc]) {
+            Destination::create([
+                'category_id' => $categories[$cat]->id,
+                'name' => $name,
+                'slug' => Str::slug($name),
+                'location' => $location,
+                'description' => $desc,
+            ]);
+        }
     }
 }
