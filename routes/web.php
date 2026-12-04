@@ -9,6 +9,7 @@ use App\Http\Controllers\Guest\ArticleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\ProfileController;
+use App\Http\Controllers\User\GalleryController as UserGalleryController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -32,9 +33,9 @@ Route::middleware(['auth', 'role:user'])->prefix('user')->name('user.')->group(f
 });
 Route::middleware(['auth', 'role:user'])->prefix('user')->name('user.')->group(function () {
     Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
-
     Route::get('/profil', [ProfileController::class, 'show'])->name('profile');
     Route::get('/profil/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+    Route::resource('galeri', UserGalleryController::class)->parameters(['galeri' => 'gallery'])->names('galleries')->except(['show']);
 });
