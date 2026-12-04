@@ -6,6 +6,8 @@ use App\Http\Controllers\Guest\HomeController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Guest\ContactController;
 use App\Http\Controllers\Guest\ArticleController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -19,3 +21,12 @@ Route::post('/kontak', [ContactController::class, 'store'])->name('contact.store
 Route::view('/tentang', 'guest.about')->name('about');
 Route::get('/artikel', [ArticleController::class, 'index'])->name('articles.index');
 Route::get('/artikel/{slug}', [ArticleController::class, 'show'])->name('articles.show');
+Route::get('/login', [LoginController::class, 'create'])->name('login')->middleware('guest');
+Route::post('/login', [LoginController::class, 'store'])->name('login.store')->middleware('guest');
+Route::post('/logout', [LoginController::class, 'destroy'])->name('logout')->middleware('auth');
+
+Route::middleware(['auth', 'role:user'])->prefix('user')->name('user.')->group(function () {
+    Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
+});
+Route::get('/admin/dashboard', fn () => 'Dashboard admin (dikerjakan di Segmen 3)')
+    ->middleware(['auth', 'role:admin'])->name('admin.dashboard');

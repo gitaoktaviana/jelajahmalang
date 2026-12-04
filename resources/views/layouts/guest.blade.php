@@ -55,8 +55,22 @@
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('articles.*') ? 'active' : '' }}" href="{{ route('articles.index') }}">Artikel</a></li>
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">Tentang</a></li>
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('contact*') ? 'active' : '' }}" href="{{ route('contact') }}">Kontak</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Login</a></li>
-                <li class="nav-item ms-lg-2"><a class="btn btn-accent btn-sm px-3" href="{{ route('register') }}">Daftar</a></li>
+                @guest
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('login') ? 'active' : '' }}" href="{{ route('login') }}">Login</a></li>
+                    <li class="nav-item ms-lg-2"><a class="btn btn-accent btn-sm px-3" href="{{ route('register') }}">Daftar</a></li>
+                @endguest
+                @auth
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('user.*') ? 'active' : '' }}"
+                            href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('user.dashboard') }}">Dashboard</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button class="btn btn-outline-light btn-sm px-3">Logout</button>
+                        </form>
+                    </li>
+                @endauth
             </ul>
         </div>
     </div>
