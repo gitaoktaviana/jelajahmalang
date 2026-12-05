@@ -6,7 +6,13 @@ use App\Http\Controllers\Guest\HomeController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Guest\ContactController;
 use App\Http\Controllers\Guest\ArticleController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\User\DashboardController as UserDashboardController;
+use App\Http\Controllers\User\ProfileController;
+use App\Http\Controllers\User\GalleryController as UserGalleryController;
+use App\Http\Controllers\User\ArticleController as UserArticleController;
 use Illuminate\Support\Facades\Route;
+
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/destinasi', [DestinationController::class, 'index'])->name('destinations.index');
@@ -19,3 +25,19 @@ Route::post('/kontak', [ContactController::class, 'store'])->name('contact.store
 Route::view('/tentang', 'guest.about')->name('about');
 Route::get('/artikel', [ArticleController::class, 'index'])->name('articles.index');
 Route::get('/artikel/{slug}', [ArticleController::class, 'show'])->name('articles.show');
+Route::get('/login', [LoginController::class, 'create'])->name('login')->middleware('guest');
+Route::post('/login', [LoginController::class, 'store'])->name('login.store')->middleware('guest');
+Route::post('/logout', [LoginController::class, 'destroy'])->name('logout')->middleware('auth');
+
+Route::middleware(['auth', 'role:user'])->prefix('user')->name('user.')->group(function () {
+    Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
+});
+Route::middleware(['auth', 'role:user'])->prefix('user')->name('user.')->group(function () {
+    Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/profil', [ProfileController::class, 'show'])->name('profile');
+    Route::get('/profil/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+    Route::resource('galeri', UserGalleryController::class)->parameters(['galeri' => 'gallery'])->names('galleries')->except(['show']);
+    Route::resource('artikel', UserArticleController::class)->parameters(['artikel' => 'article'])->names('articles')->except(['show']);
+});

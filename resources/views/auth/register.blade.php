@@ -69,7 +69,7 @@
                                     @error('captcha')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
                                 <button class="btn btn-accent w-100 py-2">Daftar</button>
-                                <p class="text-center text-muted small mt-2 mb-0">Sudah punya akun? <a href="#">Login</a></p>
+                                <p class="text-center text-muted small mt-2 mb-0">Sudah punya akun? <a href="{{ route('login') }}">Login</a></p>
                             </div>
 
                         </div>
