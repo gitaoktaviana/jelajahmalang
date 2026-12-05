@@ -10,6 +10,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\ProfileController;
 use App\Http\Controllers\User\GalleryController as UserGalleryController;
+use App\Http\Controllers\User\ArticleController as UserArticleController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -38,4 +39,5 @@ Route::middleware(['auth', 'role:user'])->prefix('user')->name('user.')->group(f
     Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
     Route::resource('galeri', UserGalleryController::class)->parameters(['galeri' => 'gallery'])->names('galleries')->except(['show']);
+    Route::resource('artikel', UserArticleController::class)->parameters(['artikel' => 'article'])->names('articles')->except(['show']);
 });
