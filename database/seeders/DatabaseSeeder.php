@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Admin JelajahMalang',
             'npm' => '0000000000',
             'email' => 'admin@jelajahmalang.test',
-            'password' => 'admin12345',
+            'password' => 'Adminjljhmlg110106#',
             'role' => 'admin',  
             'is_active' => true,
         ]);

@@ -76,9 +76,6 @@ class GalleryController extends Controller
         return redirect()->route('user.galleries.index')->with('success', 'Foto berhasil dihapus.');
     }
 
-    // ---------- helper ----------
-
-    // hanya pemilik yang boleh mengubah atau menghapus
     private function authorizeOwner(Gallery $gallery): void
     {
         abort_if($gallery->user_id !== auth()->id(), 403, 'Ini bukan foto milikmu.');

@@ -12,6 +12,7 @@ use App\Http\Controllers\User\ArticleController as UserArticleController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\GalleryController as UserGalleryController;
 use App\Http\Controllers\User\ProfileController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use Illuminate\Support\Facades\Route;
 
 // ---------- Segmen 1: Tamu ----------
@@ -46,4 +47,6 @@ Route::middleware(['auth', 'role:user'])->prefix('user')->name('user.')->group(f
 // ---------- Segmen 3: Admin ----------
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::patch('/pengguna/{user}/toggle', [AdminUserController::class, 'toggle'])->name('users.toggle');
+    Route::resource('pengguna', AdminUserController::class)->parameters(['pengguna' => 'user'])->names('users')->except(['show']);
 });
