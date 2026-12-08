@@ -13,6 +13,8 @@ use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\GalleryController as UserGalleryController;
 use App\Http\Controllers\User\ProfileController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\DestinationController as AdminDestinationController;
 use Illuminate\Support\Facades\Route;
 
 // ---------- Segmen 1: Tamu ----------
@@ -49,4 +51,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::patch('/pengguna/{user}/toggle', [AdminUserController::class, 'toggle'])->name('users.toggle');
     Route::resource('pengguna', AdminUserController::class)->parameters(['pengguna' => 'user'])->names('users')->except(['show']);
+    Route::resource('kategori', AdminCategoryController::class)->parameters(['kategori' => 'category'])->names('categories')->except(['show', 'create']);
+    Route::resource('destinasi', AdminDestinationController::class)->parameters(['destinasi' => 'destination'])->names('destinations')->except(['show']);
 });
