@@ -15,6 +15,9 @@ use App\Http\Controllers\User\ProfileController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\DestinationController as AdminDestinationController;
+use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
+use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
+use App\Http\Controllers\Admin\MessageController as AdminMessageController;
 use Illuminate\Support\Facades\Route;
 
 // ---------- Segmen 1: Tamu ----------
@@ -53,4 +56,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('pengguna', AdminUserController::class)->parameters(['pengguna' => 'user'])->names('users')->except(['show']);
     Route::resource('kategori', AdminCategoryController::class)->parameters(['kategori' => 'category'])->names('categories')->except(['show', 'create']);
     Route::resource('destinasi', AdminDestinationController::class)->parameters(['destinasi' => 'destination'])->names('destinations')->except(['show']);
+    Route::resource('artikel', AdminArticleController::class)->parameters(['artikel' => 'article'])->names('articles')->except(['show']);
+    Route::resource('galeri', AdminGalleryController::class)->parameters(['galeri' => 'gallery'])->names('galleries')->except(['show']);
+    Route::patch('/pesan/{message}/toggle', [AdminMessageController::class, 'toggle'])->name('messages.toggle');
+    Route::resource('pesan', AdminMessageController::class)->parameters(['pesan' => 'message'])->names('messages')->only(['index', 'show', 'destroy']);
 });

@@ -7,7 +7,9 @@
         <div class="col-md-6 col-lg-4">
             <div class="card card-jm">
                 <div class="card-body p-4">
-                    <h2 class="text-jm mb-1">Login</h2>
+                    <div class="text-center mb-3 p-3 rounded-3" style="background:#2D6A4F">
+                        <img src="{{ asset('images/logo.png') }}" alt="Logo" style="height:90px">
+                    </div>
                     <p class="text-muted">Masuk untuk mengelola galeri dan artikelmu.</p>
 
                     <form method="POST" action="{{ route('login.store') }}" novalidate>
