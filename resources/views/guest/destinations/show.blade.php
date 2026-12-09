@@ -17,7 +17,7 @@
             <span class="badge badge-jm mb-2">{{ $destination->category->name }}</span>
             <h2 class="text-jm">{{ $destination->name }}</h2>
             <p class="text-muted">📍 {{ $destination->location }}</p>
-            <p>{{ $destination->description }}</p>
+            <p style="white-space:pre-line">{{ $destination->description }}</p>
         </div>
     </div>
 

@@ -5,10 +5,14 @@
 @section('content')
 <section class="hero text-center">
     <div class="container">
+        <img src="{{ asset('images/logo.png') }}" alt="Logo JelajahMalang"
+             style="height:95px" class="d-block mx-auto mb-4">
         <h1 class="display-5 fw-bold">Jelajahi Keindahan Malang Raya</h1>
         <p class="lead mb-4">Temukan destinasi alam, kuliner, dan budaya di Malang, Batu, dan sekitarnya.</p>
         <a href="{{ route('destinations.index') }}" class="btn btn-accent btn-lg me-2">Lihat Destinasi</a>
-        <a href="{{ route('register') }}" class="btn btn-outline-jm btn-lg">Bergabung</a>
+        @guest
+            <a href="{{ route('register') }}" class="btn btn-outline-jm btn-lg">Bergabung</a>
+        @endguest
     </div>
 </section>
 

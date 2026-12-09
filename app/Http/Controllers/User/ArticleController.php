@@ -76,8 +76,6 @@ class ArticleController extends Controller
         return redirect()->route('user.articles.index')->with('success', 'Artikel berhasil dihapus.');
     }
 
-    // ---------- helper ----------
-
     private function authorizeOwner(Article $article): void
     {
         abort_if($article->user_id !== auth()->id(), 403, 'Ini bukan artikel milikmu.');
@@ -113,7 +111,6 @@ class ArticleController extends Controller
         ]);
     }
 
-    // slug unik: judul-artikel, judul-artikel-2, judul-artikel-3, ...
     private function uniqueSlug(string $title): string
     {
         $base = Str::slug($title) ?: 'artikel';

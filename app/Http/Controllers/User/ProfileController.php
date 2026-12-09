@@ -46,7 +46,6 @@ class ProfileController extends Controller
         ]);
 
         if ($request->hasFile('photo')) {
-            // hapus foto lama
             if ($user->photo && file_exists(public_path($user->photo))) {
                 @unlink(public_path($user->photo));
             }
@@ -78,7 +77,6 @@ class ProfileController extends Controller
             'current_password' => 'Password lama', 'password' => 'Password baru',
         ]);
 
-        // di-hash otomatis oleh cast 'hashed' pada model User
         $request->user()->update(['password' => $request->password]);
 
         return redirect()->route('user.profile')->with('success', 'Password berhasil diganti.');
