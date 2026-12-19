@@ -15,7 +15,9 @@
     </p>
 
     @if($article->thumbnail)
-        <img src="{{ asset($article->thumbnail) }}" class="img-fluid rounded-4 mb-4" alt="{{ $article->title }}">
+        <img src="{{ asset($article->thumbnail) }}" alt="{{ $article->title }}"
+            class="rounded-4 mb-4 d-block mx-auto"
+            style="width:100%;max-width:560px;max-height:340px;object-fit:cover">
     @endif
 
     <div style="white-space:pre-line">{{ $article->content }}</div>
